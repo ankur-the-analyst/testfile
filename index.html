@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Specialized healthcare SaaS development team building HIPAA-compliant, scalable solutions for healthcare organizations. Transform your healthcare vision into reality.">
+    <meta name="keywords" content="healthcare saas, hipaa compliant, healthcare software development, telehealth platform, ehr integration, healthcare technology">
+    <meta name="author" content="HealthTech Experts">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://healthtechexperts.com">
+    <meta property="og:title" content="HealthTech Experts - Healthcare SaaS Development">
+    <meta property="og:description" content="Transform your healthcare vision into a powerful, compliant SaaS platform with our specialized development team.">
+    
+    <title>HealthTech Experts - Healthcare SaaS Development & Consulting</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-fadeInRight {
+            animation: fadeInRight 0.8s ease-out forwards;
+        }
+
+        .animate-fadeInLeft {
+            animation: fadeInLeft 0.8s ease-out forwards;
+        }
+
+        .animation-delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .animation-delay-400 {
+            animation-delay: 0.4s;
+        }
+
+        .animation-delay-600 {
+            animation-delay: 0.6s;
+        }
+
+        .animation-delay-800 {
+            animation-delay: 0.8s;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+
+        /* Focus states for accessibility */
+        .focus-ring:focus {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Custom shadow utilities */
+        .shadow-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .shadow-glow-green {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Hover animations */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Interactive elements */
+        .interactive-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive utilities */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fadeInUp,
+            .animate-fadeInRight,
+            .animate-fadeInLeft,
+            .animate-bounce,
+            .animate-pulse,
+            .animate-spin {
+                animation: none;
+            }
+            
+            .hover-lift:hover {
+                transform: none;
+            }
+            
+            .interactive-card:hover {
+                transform: none;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ebf8ff 0%, #f0fff4 100%);
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e5e7eb;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Counter animation */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .counter {
+            animation: countUp 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav id="navigation" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i data-lucide="shield" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="logo-text" class="text-xl font-bold text-white">HealthTech</span>
+                        <span id="logo-subtext" class="text-xs text-blue-200">Experts</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link font-medium transition-all duration-300 hover:scale-105 text-white hover:text-blue-200">Home</a>
+                    <a href="#services" class="nav-link font-medium transition-all duration-300 hover:scale-105 text-white hover:text-blue-200">Services</a>
+                    <a href="#cases" class="nav-link font-medium transition-all duration-300 hover:scale-105 text-white hover:text-blue-200">Case Studies</a>
+                    <a href="#about" class="nav-link font-medium transition-all duration-300 hover:scale-105 text-white hover:text-blue-200">About</a>
+                    <a href="#contact" class="nav-link font-medium transition-all duration-300 hover:scale-105 text-white hover:text-blue-200">Contact</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg transition-colors duration-300 text-white hover:bg-white/20">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-200 shadow-lg hidden">
+                <div class="py-4 space-y-2">
+                    <a href="#home" class="block px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 font-medium transition-all duration-300">Home</a>
+                    <a href="#services" class="block px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 font-medium transition-all duration-300">Services</a>
+                    <a href="#cases" class="block px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 font-medium transition-all duration-300">Case Studies</a>
+                    <a href="#about" class="block px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 font-medium transition-all duration-300">About</a>
+                    <a href="#contact" class="block px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 font-medium transition-all duration-300">Contact</a>
+                    <div class="px-4 pt-4">
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300">
+                            Get Started
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 flex items-center justify-center overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-20 left-20 w-32 h-32 bg-blue-500 rounded-full animate-pulse"></div>
+            <div class="absolute top-40 right-20 w-24 h-24 bg-green-500 rounded-full animate-bounce"></div>
+            <div class="absolute bottom-20 left-40 w-20 h-20 bg-blue-400 rounded-full animate-ping"></div>
+            <div class="absolute bottom-40 right-40 w-16 h-16 bg-green-400 rounded-full animate-pulse"></div>
+        </div>
+
+        <div class="container mx-auto px-6 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-medium animate-fadeInUp">
+                            <i data-lucide="shield" class="w-4 h-4 mr-2"></i>
+                            HIPAA Compliant • SOC 2 Certified
+                        </div>
+                        
+                        <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight animate-fadeInUp animation-delay-200">
+                            Healthcare
+                            <span class="text-blue-600 block">SaaS Solutions</span>
+                            <span class="text-green-600">That Scale</span>
+                        </h1>
+                        
+                        <p class="text-xl text-gray-600 leading-relaxed animate-fadeInUp animation-delay-400">
+                            Transform your healthcare vision into a powerful, compliant SaaS platform. 
+                            We specialize in building secure, scalable solutions that improve patient outcomes 
+                            and streamline healthcare operations.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 animate-fadeInUp animation-delay-600">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold flex items-center justify-center transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                            Start Your Project
+                            <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                        </button>
+                        <button class="border-2 border-gray-300 hover:border-blue-600 text-gray-700 hover:text-blue-600 px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
+                            View Case Studies
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 pt-8 animate-fadeInUp animation-delay-800">
+                        <div class="text-center">
+                            <div class="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mx-auto mb-2">
+                                <i data-lucide="zap" class="w-6 h-6 text-blue-600"></i>
+                            </div>
+                            <div class="text-2xl font-bold text-gray-900 counter" data-target="50">0</div>
+                            <div class="text-sm text-gray-600">Healthcare Apps</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mx-auto mb-2">
+                                <i data-lucide="shield" class="w-6 h-6 text-green-600"></i>
+                            </div>
+                            <div class="text-2xl font-bold text-gray-900">100%</div>
+                            <div class="text-sm text-gray-600">HIPAA Compliant</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="flex items-center justify-center w-12 h-12 bg-purple-100 rounded-lg mx-auto mb-2">
+                                <i data-lucide="users" class="w-6 h-6 text-purple-600"></i>
+                            </div>
+                            <div class="text-2xl font-bold text-gray-900 counter" data-target="2">0</div>
+                            <div class="text-sm text-gray-600">Million Users</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative lg:pl-12">
+                    <div class="relative">
+                        <!-- Main Dashboard Mockup -->
+                        <div class="bg-white rounded-2xl shadow-2xl p-6 transform hover:scale-105 transition-all duration-700 animate-fadeInRight">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                                        <i data-lucide="shield" class="w-4 h-4 text-white"></i>
+                                    </div>
+                                    <span class="font-semibold text-gray-900">HealthFlow Dashboard</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-blue-50 p-4 rounded-lg">
+                                        <div class="text-2xl font-bold text-blue-600 counter" data-target="1247">0</div>
+                                        <div class="text-sm text-gray-600">Active Patients</div>
+                                    </div>
+                                    <div class="bg-green-50 p-4 rounded-lg">
+                                        <div class="text-2xl font-bold text-green-600">98.5%</div>
+                                        <div class="text-sm text-gray-600">Uptime</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="h-32 bg-gradient-to-r from-blue-100 to-green-100 rounded-lg flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-white rounded-lg mx-auto mb-2 flex items-center justify-center shadow-md">
+                                            <i data-lucide="zap" class="w-6 h-6 text-blue-600"></i>
+                                        </div>
+                                        <div class="text-sm text-gray-600">Real-time Analytics</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-4 -right-4 bg-green-500 text-white p-3 rounded-full shadow-lg animate-bounce">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 bg-blue-500 text-white p-3 rounded-full shadow-lg animate-pulse">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+                    Comprehensive Healthcare
+                    <span class="text-blue-600 block">SaaS Services</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    From initial concept to full deployment, we provide end-to-end healthcare SaaS development 
+                    services that ensure compliance, security, and scalability.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Cards -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-500 hover:scale-105 group interactive-card">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-50 rounded-xl mb-6 group-hover:scale-110 transition-all duration-300">
+                        <i data-lucide="code" class="w-8 h-8 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                        Custom Healthcare SaaS Development
+                    </h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        End-to-end development of healthcare SaaS platforms tailored to your specific needs.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-blue-600"></i>
+                            <span class="text-sm text-gray-700">HIPAA Compliance</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-blue-600"></i>
+                            <span class="text-sm text-gray-700">Real-time Analytics</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-blue-600"></i>
+                            <span class="text-sm text-gray-700">Custom Workflows</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center group-hover:shadow-lg">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-500 hover:scale-105 group interactive-card">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-green-50 rounded-xl mb-6 group-hover:scale-110 transition-all duration-300">
+                        <i data-lucide="shield" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                        Security & Compliance
+                    </h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Ensure your platform meets all healthcare regulations and security standards.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                            <span class="text-sm text-gray-700">SOC 2 Certification</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                            <span class="text-sm text-gray-700">GDPR Compliance</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                            <span class="text-sm text-gray-700">Data Encryption</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-green-500 hover:bg-green-600 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center group-hover:shadow-lg">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-500 hover:scale-105 group interactive-card">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-50 rounded-xl mb-6 group-hover:scale-110 transition-all duration-300">
+                        <i data-lucide="database" class="w-8 h-8 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                        Healthcare Data Integration
+                    </h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Seamlessly integrate with EHRs, HIEs, and other healthcare systems.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-purple-600"></i>
+                            <span class="text-sm text-gray-700">HL7 FHIR</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-purple-600"></i>
+                            <span class="text-sm text-gray-700">API Integration</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-purple-600"></i>
+                            <span class="text-sm text-gray-700">Data Migration</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-purple-500 hover:bg-purple-600 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center group-hover:shadow-lg">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-500 hover:scale-105 group interactive-card">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-50 rounded-xl mb-6 group-hover:scale-110 transition-all duration-300">
+                        <i data-lucide="smartphone" class="w-8 h-8 text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                        Mobile Health Apps
+                    </h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Patient-facing mobile applications for better engagement and outcomes.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-indigo-600"></i>
+                            <span class="text-sm text-gray-700">iOS & Android</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-indigo-600"></i>
+                            <span class="text-sm text-gray-700">Telehealth Ready</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-indigo-600"></i>
+                            <span class="text-sm text-gray-700">Offline Sync</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-indigo-500 hover:bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center group-hover:shadow-lg">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-500 hover:scale-105 group interactive-card">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-teal-50 rounded-xl mb-6 group-hover:scale-110 transition-all duration-300">
+                        <i data-lucide="cloud" class="w-8 h-8 text-teal-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                        Cloud Infrastructure
+                    </h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Scalable, secure cloud infrastructure designed for healthcare workloads.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-teal-600"></i>
+                            <span class="text-sm text-gray-700">Auto-scaling</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-teal-600"></i>
+                            <span class="text-sm text-gray-700">Disaster Recovery</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-teal-600"></i>
+                            <span class="text-sm text-gray-700">99.9% Uptime</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-teal-500 hover:bg-teal-600 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center group-hover:shadow-lg">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all duration-500 hover:scale-105 group interactive-card">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-orange-50 rounded-xl mb-6 group-hover:scale-110 transition-all duration-300">
+                        <i data-lucide="users" class="w-8 h-8 text-orange-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                        User Experience Design
+                    </h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Intuitive interfaces designed specifically for healthcare professionals.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-orange-600"></i>
+                            <span class="text-sm text-gray-700">Workflow Optimization</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-orange-600"></i>
+                            <span class="text-sm text-gray-700">Accessibility</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-orange-600"></i>
+                            <span class="text-sm text-gray-700">User Training</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center group-hover:shadow-lg">
+                        Learn More
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Process Infographic -->
+            <div class="mt-20">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-4">Our Development Process</h3>
+                    <p class="text-lg text-gray-600">A proven methodology for delivering healthcare SaaS solutions</p>
+                </div>
+                
+                <div class="relative">
+                    <!-- Process Steps -->
+                    <div class="grid md:grid-cols-5 gap-8 relative">
+                        <!-- Connection Lines -->
+                        <div class="hidden md:block absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-200 via-green-200 to-purple-200"></div>
+                        
+                        <div class="text-center relative z-10">
+                            <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 hover:scale-110 transition-all duration-300">
+                                <span class="text-lg font-bold text-blue-600">01</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Discovery</h4>
+                            <p class="text-sm text-gray-600">Requirements & compliance analysis</p>
+                        </div>
+                        
+                        <div class="text-center relative z-10">
+                            <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4 hover:scale-110 transition-all duration-300">
+                                <span class="text-lg font-bold text-green-600">02</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Design</h4>
+                            <p class="text-sm text-gray-600">UX/UI design & architecture planning</p>
+                        </div>
+                        
+                        <div class="text-center relative z-10">
+                            <div class="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-4 hover:scale-110 transition-all duration-300">
+                                <span class="text-lg font-bold text-purple-600">03</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Development</h4>
+                            <p class="text-sm text-gray-600">Agile development with security focus</p>
+                        </div>
+                        
+                        <div class="text-center relative z-10">
+                            <div class="w-16 h-16 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-4 hover:scale-110 transition-all duration-300">
+                                <span class="text-lg font-bold text-indigo-600">04</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Testing</h4>
+                            <p class="text-sm text-gray-600">Comprehensive security & compliance testing</p>
+                        </div>
+                        
+                        <div class="text-center relative z-10">
+                            <div class="w-16 h-16 bg-teal-50 rounded-full flex items-center justify-center mx-auto mb-4 hover:scale-110 transition-all duration-300">
+                                <span class="text-lg font-bold text-teal-600">05</span>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Deployment</h4>
+                            <p class="text-sm text-gray-600">Secure deployment & ongoing support</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="cases" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+                    Proven Success in
+                    <span class="text-blue-600 block">Healthcare SaaS</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Real projects, real results. See how we've helped healthcare organizations 
+                    transform their operations with custom SaaS solutions.
+                </p>
+            </div>
+
+            <div class="space-y-16">
+                <!-- Case Study 1 -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 flex flex-col lg:flex-row">
+                    <div class="lg:w-1/2">
+                        <div class="relative h-64 lg:h-full overflow-hidden">
+                            <img src="https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600" alt="TeleHealth Platform" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                            <div class="absolute bottom-6 left-6">
+                                <span class="bg-white/90 text-gray-900 px-3 py-1 rounded-full text-sm font-medium">
+                                    Regional Healthcare Network
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+                        <div class="mb-6">
+                            <h3 class="text-3xl font-bold text-gray-900 mb-4">TeleHealth Platform</h3>
+                            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                                Built a comprehensive telehealth platform serving 50,000+ patients across 15 states.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 mb-8">
+                            <div class="text-center">
+                                <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mb-2">
+                                    <i data-lucide="users" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-blue-600">50K+</div>
+                                <div class="text-sm text-gray-600">Patients Served</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mb-2">
+                                    <i data-lucide="trending-up" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-blue-600">300%</div>
+                                <div class="text-sm text-gray-600">Consultation Growth</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mb-2">
+                                    <i data-lucide="clock" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-blue-600">8</div>
+                                <div class="text-sm text-gray-600">Months</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">React</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Node.js</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">WebRTC</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">HIPAA</span>
+                            </div>
+                        </div>
+
+                        <button class="inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold group">
+                            View Full Case Study
+                            <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 flex flex-col lg:flex-row-reverse">
+                    <div class="lg:w-1/2">
+                        <div class="relative h-64 lg:h-full overflow-hidden">
+                            <img src="https://images.pexels.com/photos/4386466/pexels-photo-4386466.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Patient Management System" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                            <div class="absolute bottom-6 left-6">
+                                <span class="bg-white/90 text-gray-900 px-3 py-1 rounded-full text-sm font-medium">
+                                    Multi-Specialty Clinic
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+                        <div class="mb-6">
+                            <h3 class="text-3xl font-bold text-gray-900 mb-4">Patient Management System</h3>
+                            <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                                Developed an integrated patient management system with EHR connectivity and scheduling.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 mb-8">
+                            <div class="text-center">
+                                <div class="inline-flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mb-2">
+                                    <i data-lucide="users" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-green-600">2,500</div>
+                                <div class="text-sm text-gray-600">Daily Users</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="inline-flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mb-2">
+                                    <i data-lucide="trending-up" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-green-600">45%</div>
+                                <div class="text-sm text-gray-600">Efficiency Gain</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="inline-flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mb-2">
+                                    <i data-lucide="shield" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                                <div class="text-2xl font-bold text-green-600">99.9%</div>
+                                <div class="text-sm text-gray-600">Security Score</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Vue.js</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Python</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">PostgreSQL</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">HL7 FHIR</span>
+                            </div>
+                        </div>
+
+                        <button class="inline-flex items-center text-green-600 hover:text-green-700 font-semibold group">
+                            View Full Case Study
+                            <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="mt-20 bg-gradient-to-r from-blue-600 to-green-600 rounded-2xl p-12 text-white">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold mb-4">Our Impact in Numbers</h3>
+                    <p class="text-blue-100 text-lg">Delivering measurable results across healthcare organizations</p>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl lg:text-5xl font-bold mb-2 animate-pulse counter" data-target="50">0</div>
+                        <div class="text-blue-100">Healthcare Apps Built</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl lg:text-5xl font-bold mb-2 animate-pulse counter" data-target="2">0</div>
+                        <div class="text-blue-100">Million Patients Served</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl lg:text-5xl font-bold mb-2 animate-pulse">99.9%</div>
+                        <div class="text-blue-100">Uptime Guaranteed</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl lg:text-5xl font-bold mb-2 animate-pulse">100%</div>
+                        <div class="text-blue-100">HIPAA Compliant</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <!-- Main About Section -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
+                <div>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+                        Healthcare Technology
+                        <span class="text-blue-600 block">Experts</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        We are a specialized team of healthcare technology professionals with deep expertise 
+                        in building compliant, scalable SaaS solutions. Our mission is to bridge the gap 
+                        between innovative technology and practical healthcare applications.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                                <div class="w-2 h-2 bg-green-600 rounded-full"></div>
+                            </div>
+                            <span class="text-gray-700">10+ years of healthcare SaaS experience</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                                <div class="w-2 h-2 bg-green-600 rounded-full"></div>
+                            </div>
+                            <span class="text-gray-700">Deep understanding of healthcare regulations</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                                <div class="w-2 h-2 bg-green-600 rounded-full"></div>
+                            </div>
+                            <span class="text-gray-700">Proven track record with 50+ successful projects</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                                <div class="w-2 h-2 bg-green-600 rounded-full"></div>
+                            </div>
+                            <span class="text-gray-700">Ongoing partnership approach with clients</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-blue-50 to-green-50 rounded-2xl p-8">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="bg-white rounded-lg p-6 text-center hover:shadow-lg transition-all duration-300">
+                                <i data-lucide="shield" class="w-8 h-8 text-blue-600 mx-auto mb-3"></i>
+                                <div class="text-sm font-medium text-gray-900">HIPAA Certified</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-6 text-center hover:shadow-lg transition-all duration-300">
+                                <i data-lucide="award" class="w-8 h-8 text-blue-600 mx-auto mb-3"></i>
+                                <div class="text-sm font-medium text-gray-900">SOC 2 Compliant</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-6 text-center hover:shadow-lg transition-all duration-300">
+                                <i data-lucide="shield" class="w-8 h-8 text-blue-600 mx-auto mb-3"></i>
+                                <div class="text-sm font-medium text-gray-900">ISO 27001</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-6 text-center hover:shadow-lg transition-all duration-300">
+                                <i data-lucide="code" class="w-8 h-8 text-blue-600 mx-auto mb-3"></i>
+                                <div class="text-sm font-medium text-gray-900">HL7 FHIR</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Stats -->
+                    <div class="absolute -top-4 -right-4 bg-blue-600 text-white p-4 rounded-lg shadow-lg">
+                        <div class="text-2xl font-bold">50+</div>
+                        <div class="text-sm opacity-90">Projects</div>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-green-600 text-white p-4 rounded-lg shadow-lg">
+                        <div class="text-2xl font-bold">10+</div>
+                        <div class="text-sm opacity-90">Years</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Values Section -->
+            <div class="mb-20">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-4">Our Core Values</h3>
+                    <p class="text-lg text-gray-600">Principles that guide every project we undertake</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center group hover:scale-105 transition-all duration-300">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-xl mb-4 group-hover:scale-110 transition-all duration-300">
+                            <i data-lucide="shield" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-3">Security First</h4>
+                        <p class="text-gray-600">Every solution we build prioritizes patient data security and regulatory compliance.</p>
+                    </div>
+                    <div class="text-center group hover:scale-105 transition-all duration-300">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 text-red-600 rounded-xl mb-4 group-hover:scale-110 transition-all duration-300">
+                            <i data-lucide="heart" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-3">Patient-Centered</h4>
+                        <p class="text-gray-600">We design with the end user in mind - improving patient outcomes and experiences.</p>
+                    </div>
+                    <div class="text-center group hover:scale-105 transition-all duration-300">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 text-green-600 rounded-xl mb-4 group-hover:scale-110 transition-all duration-300">
+                            <i data-lucide="code" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-3">Technical Excellence</h4>
+                        <p class="text-gray-600">Cutting-edge technology stack with scalable architecture and best practices.</p>
+                    </div>
+                    <div class="text-center group hover:scale-105 transition-all duration-300">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-100 text-purple-600 rounded-xl mb-4 group-hover:scale-110 transition-all duration-300">
+                            <i data-lucide="target" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-3">Results Driven</h4>
+                        <p class="text-gray-600">Focused on delivering measurable improvements to healthcare operations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div>
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-4">Meet Our Team</h3>
+                    <p class="text-lg text-gray-600">Healthcare technology specialists dedicated to your success</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-500 hover:scale-105 group">
+                        <div class="relative mb-6">
+                            <img src="https://images.pexels.com/photos/5327580/pexels-photo-5327580.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Dr. Sarah Chen" class="w-24 h-24 rounded-full mx-auto object-cover group-hover:scale-110 transition-all duration-300">
+                            <div class="absolute inset-0 w-24 h-24 rounded-full mx-auto border-4 border-blue-200 group-hover:border-blue-400 transition-all duration-300"></div>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-2">Dr. Sarah Chen</h4>
+                        <div class="text-blue-600 font-medium mb-4">Healthcare Technology Lead</div>
+                        <p class="text-gray-600 text-sm">15+ years in healthcare IT, former CTO at MedTech Solutions</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-500 hover:scale-105 group">
+                        <div class="relative mb-6">
+                            <img src="https://images.pexels.com/photos/3778876/pexels-photo-3778876.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Michael Rodriguez" class="w-24 h-24 rounded-full mx-auto object-cover group-hover:scale-110 transition-all duration-300">
+                            <div class="absolute inset-0 w-24 h-24 rounded-full mx-auto border-4 border-blue-200 group-hover:border-blue-400 transition-all duration-300"></div>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-2">Michael Rodriguez</h4>
+                        <div class="text-blue-600 font-medium mb-4">Senior Full-Stack Developer</div>
+                        <p class="text-gray-600 text-sm">Expert in healthcare APIs, HIPAA compliance, and scalable architecture</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-500 hover:scale-105 group">
+                        <div class="relative mb-6">
+                            <img src="https://images.pexels.com/photos/3756679/pexels-photo-3756679.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Emily Watson" class="w-24 h-24 rounded-full mx-auto object-cover group-hover:scale-110 transition-all duration-300">
+                            <div class="absolute inset-0 w-24 h-24 rounded-full mx-auto border-4 border-blue-200 group-hover:border-blue-400 transition-all duration-300"></div>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-900 mb-2">Emily Watson</h4>
+                        <div class="text-blue-600 font-medium mb-4">UX/UI Designer</div>
+                        <p class="text-gray-600 text-sm">Specialized in healthcare user experience and accessibility design</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+                    Let's Build Your
+                    <span class="text-blue-600 block">Healthcare SaaS</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Ready to transform your healthcare vision into reality? Let's discuss your project 
+                    requirements and explore how we can help you succeed.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Contact Information -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl p-8 shadow-xl h-fit">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-8">Get In Touch</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4 group hover:scale-105 transition-all duration-300">
+                                <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors duration-300">
+                                    <i data-lucide="mail" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Email Us</h4>
+                                    <p class="text-blue-600 font-medium mb-1">hello@healthtechexperts.com</p>
+                                    <p class="text-sm text-gray-600">Get a response within 24 hours</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 group hover:scale-105 transition-all duration-300">
+                                <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors duration-300">
+                                    <i data-lucide="phone" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Call Us</h4>
+                                    <p class="text-blue-600 font-medium mb-1">+1 (555) 123-4567</p>
+                                    <p class="text-sm text-gray-600">Mon-Fri, 9AM-6PM EST</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 group hover:scale-105 transition-all duration-300">
+                                <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors duration-300">
+                                    <i data-lucide="map-pin" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Visit Us</h4>
+                                    <p class="text-blue-600 font-medium mb-1">123 Healthcare Ave, Tech City, TC 12345</p>
+                                    <p class="text-sm text-gray-600">Schedule an in-person meeting</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-8 border-t border-gray-200">
+                            <h4 class="font-semibold text-gray-900 mb-4">Why Choose Us?</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="clock" class="w-4 h-4 text-green-600"></i>
+                                    <span class="text-sm text-gray-600">Fast 24-hour response time</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="message-square" class="w-4 h-4 text-green-600"></i>
+                                    <span class="text-sm text-gray-600">Free consultation & project scoping</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="calendar" class="w-4 h-4 text-green-600"></i>
+                                    <span class="text-sm text-gray-600">Flexible meeting scheduling</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl p-8 shadow-xl">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-8">Tell Us About Your Project</h3>
+                        
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Full Name *
+                                    </label>
+                                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300" placeholder="Your full name">
+                                </div>
+                                
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Email Address *
+                                    </label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300" placeholder="your.email@company.com">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="company" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Company/Organization
+                                </label>
+                                <input type="text" id="company" name="company" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300" placeholder="Your company name">
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="projectType" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Project Type *
+                                    </label>
+                                    <select id="projectType" name="projectType" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300">
+                                        <option value="">Select project type</option>
+                                        <option value="telehealth">Telehealth Platform</option>
+                                        <option value="patient-management">Patient Management System</option>
+                                        <option value="ehr-integration">EHR Integration</option>
+                                        <option value="mobile-health">Mobile Health App</option>
+                                        <option value="analytics">Healthcare Analytics</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="budget" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Budget Range
+                                    </label>
+                                    <select id="budget" name="budget" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300">
+                                        <option value="">Select budget range</option>
+                                        <option value="under-50k">Under $50k</option>
+                                        <option value="50k-100k">$50k - $100k</option>
+                                        <option value="100k-250k">$100k - $250k</option>
+                                        <option value="250k-500k">$250k - $500k</option>
+                                        <option value="500k-plus">$500k+</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Project Details *
+                                </label>
+                                <textarea id="message" name="message" required rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-vertical" placeholder="Tell us about your project requirements, timeline, and any specific features you need..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center justify-center">
+                                <i data-lucide="send" class="w-5 h-5 mr-2"></i>
+                                Send Project Details
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="mt-16 text-center">
+                <div class="bg-gradient-to-r from-blue-600 to-green-600 rounded-2xl p-12 text-white">
+                    <h3 class="text-3xl font-bold mb-4">Ready to Get Started?</h3>
+                    <p class="text-xl mb-8 opacity-90">
+                        Schedule a free 30-minute consultation to discuss your healthcare SaaS project.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
+                            <i data-lucide="calendar" class="w-5 h-5 inline mr-2"></i>
+                            Schedule Consultation
+                        </button>
+                        <button class="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
+                            Download Our Portfolio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <!-- Main Footer -->
+            <div class="py-16">
+                <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8">
+                    <!-- Company Info -->
+                    <div class="lg:col-span-1">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                                <i data-lucide="shield" class="w-7 h-7 text-white"></i>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-2xl font-bold">HealthTech</span>
+                                <span class="text-sm text-gray-400">Experts</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            Specialized healthcare SaaS development team building compliant, 
+                            scalable solutions that improve patient outcomes and streamline operations.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3 text-gray-400">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                                <span class="text-sm">hello@healthtechexperts.com</span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-gray-400">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                                <span class="text-sm">+1 (555) 123-4567</span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-gray-400">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <span class="text-sm">123 Healthcare Ave, Tech City, TC 12345</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-6">Services</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Healthcare SaaS Development</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">HIPAA Compliance Consulting</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">EHR Integration</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Telehealth Platforms</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Mobile Health Apps</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Healthcare Analytics</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Company -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-6">Company</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">About Us</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Case Studies</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Our Team</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Careers</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Blog</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Press</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Resources -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-6">Resources</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Documentation</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">API Reference</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Security Guide</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Compliance Checklist</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Best Practices</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm">Support Center</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="border-t border-gray-800 py-12">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">Stay Updated</h3>
+                        <p class="text-gray-400">
+                            Get the latest insights on healthcare technology and SaaS development.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-800 py-8">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <div class="text-gray-400 text-sm">
+                        © 2025 HealthTech Experts. All rights reserved.
+                    </div>
+                    
+                    <div class="flex items-center space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">HIPAA Compliance</a>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navigation');
+            const logoText = document.getElementById('logo-text');
+            const logoSubtext = document.getElementById('logo-subtext');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            if (window.scrollY > 50) {
+                nav.classList.remove('bg-transparent');
+                nav.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-lg');
+                logoText.classList.remove('text-white');
+                logoText.classList.add('text-gray-900');
+                logoSubtext.classList.remove('text-blue-200');
+                logoSubtext.classList.add('text-gray-600');
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white', 'hover:text-blue-200');
+                    link.classList.add('text-gray-700', 'hover:text-blue-600');
+                });
+            } else {
+                nav.classList.add('bg-transparent');
+                nav.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-lg');
+                logoText.classList.add('text-white');
+                logoText.classList.remove('text-gray-900');
+                logoSubtext.classList.add('text-blue-200');
+                logoSubtext.classList.remove('text-gray-600');
+                
+                navLinks.forEach(link => {
+                    link.classList.add('text-white', 'hover:text-blue-200');
+                    link.classList.remove('text-gray-700', 'hover:text-blue-600');
+                });
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+                isMenuOpen = false;
+                lucide.createIcons();
+            });
+        });
+
+        // Counter animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target + (element.textContent.includes('Million') ? 'M+' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.textContent.includes('Million') ? 'M+' : '+');
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('counter')) {
+                        animateCounter(entry.target);
+                    }
+                    entry.target.classList.add('animate-fadeInUp');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => observer.observe(counter));
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert('Thank you for your interest! We will contact you within 24 hours to discuss your healthcare SaaS project.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Add loading state removal
+        window.addEventListener('load', () => {
+            const loading = document.querySelector('.loading');
+            if (loading) {
+                loading.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
